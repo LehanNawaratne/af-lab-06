@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Social Media Platform</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f4f4f4; }
+        h1 { color: #333; }
+        .post { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .post h2 { margin: 0 0 8px; color: #444; }
+        .post p { margin: 0 0 8px; color: #666; }
+        .post img { max-width: 100%; border-radius: 4px; }
+        .meta { font-size: 0.85em; color: #999; }
+        .pagination { margin-top: 20px; }
+        .pagination a { margin-right: 10px; text-decoration: none; color: #007bff; }
+        .no-posts { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>📢 Social Media Platform</h1>
+    <p>Total Posts: <strong><%= total %></strong> | Page <strong><%= page %></strong> of <strong><%= totalPages %></strong></p>
+
+    <% if (posts.length === 0) { %>
+        <p class="no-posts">No posts yet. Use the API to create some!</p>
+    <% } else { %>
+        <% posts.forEach(post => { %>
+            <div class="post">
+                <h2><%= post.title %></h2>
+                <p><%= post.content %></p>
+                <% if (post.image) { %>
+                    <img src="/uploads/<%= post.image %>" alt="Post Image" />
+                <% } %>
+                <p class="meta">By <strong><%= post.author %></strong> on <%= new Date(post.createdAt).toLocaleString() %></p>
+            </div>
+        <% }) %>
+    <% } %>
+
+    <div class="pagination">
+        <% if (page > 1) { %>
+            <a href="/?page=<%= page - 1 %>&limit=<%= limit %>">← Previous</a>
+        <% } %>
+        <% if (page < totalPages) { %>
+            <a href="/?page=<%= page + 1 %>&limit=<%= limit %>">Next →</a>
+        <% } %>
+    </div>
+</body>
+</html>
